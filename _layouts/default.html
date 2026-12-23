@@ -1,16 +1,14 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
-    <link rel="stylesheet" href="/style.css">
-    <link rel="icon" type="image/x-icon" href="/Favlogo.png">
-    
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content= "Welcome to North Carpenter’s website.">
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+    <link rel="icon" type="image/png" href="{{ '/Favlogo.png' | relative_url }}">
+
+    <meta name="description" content="Welcome to North Carpenter’s website.">
 
     <!-- RSS feed -->
     {% feed_meta %}
@@ -18,17 +16,16 @@
     {% seo %}
 
     {% if jekyll.environment == "production" %}
-        <!-- Analytics tracking -->
-        <script src="{{ site.baseurl }}{% link assets/js/analytics.js %}"></script>
+        <!-- Analytics tracking (a plain path, so the build doesn't fail if the file is missing) -->
+        <script src="{{ '/assets/js/analytics.js' | relative_url }}"></script>
     {% endif %}
-
 </head>
 
 <body>
     <header>
-        <a href="/" style="text-decoration: none; color: black;"><h1>{{ page.title }}</h1>
-    <!-- Navigation -->
-    {% include navigation.html %}
+        <h1><a href="{{ '/' | relative_url }}" style="text-decoration: none; color: black;">{{ page.title }}</a></h1>
+        <!-- Navigation -->
+        {% include navigation.html %}
     </header>
 
     <!-- Content -->
@@ -41,7 +38,4 @@
     {% include footer.html %}
     </footer>
 </body>
-
-
-
 </html>
